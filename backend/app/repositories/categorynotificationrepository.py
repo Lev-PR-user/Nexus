@@ -3,7 +3,7 @@ from ..models import КатегорияУведомленияM
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 
-class Ccategorynotificationrepository:
+class Ccategorynotificationrepository():
 
     def __init__(self, db: Session):
         self.db = db

@@ -5,7 +5,7 @@ from decimal import Decimal
 from fastapi import HTTPException
 from ..models import ПлатежиM, ЗаказыM, МетодыОплатыM, СтатусыОплатыM
 
-class Cprepository:
+class Cprepository():
     def __init__(self, db: Session):
         self.db = db
 

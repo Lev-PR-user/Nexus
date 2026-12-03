@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from ..models import УведомленияM, КаналУведомленийM, КатегорияУведомленияM, СтатусУведомленияM, ПользователиM
 
-class Cnotification:
+class Cnotification():
     def __init__(self, db: Session):
         self.db = db
 

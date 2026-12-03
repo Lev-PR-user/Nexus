@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi import HTTPException
 from ..models import МетодыОплатыM
 
-class Cpmrepository:
+class Cpmrepository():
     def __init__(self, db: Session):
         self.db = db
     

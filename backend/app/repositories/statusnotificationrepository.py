@@ -3,7 +3,7 @@ from ..models import СтатусУведомленияM
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 
-class Cstatusnotification:
+class Cstatusnotification():
 
     def __init__(self, db: Session):
         self.db = db
