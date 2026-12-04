@@ -1,10 +1,10 @@
-# создание токена, хэш паролей
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any, List
 from jose import jwt, JWTError
 from fastapi import Depends, status, HTTPException
 from fastapi.security import OAuth2PasswordBearer
 from dotenv import load_dotenv
+from sqlalchemy.orm import Session
 import os
 import bcrypt
 from ..db import get_db
