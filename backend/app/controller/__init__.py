@@ -22,3 +22,6 @@ from .statusnotificationcontroller import ASNRouter
 from .notificationcontroller import ANRoute
 from .categorynotificationcontroller import ACANRoute
 from .channelcontroller import ACNRoute
+
+from .actioncontroller import ARoute
+from .mactioncontroller import ALRoute

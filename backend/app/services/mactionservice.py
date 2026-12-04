@@ -1,4 +1,5 @@
 from ..repositories import Cmactionrepository
+from ..validator import Cmactionvalidator
 from typing import Dict, Any, List, Optional
 from fastapi import HTTPException
 
@@ -7,6 +8,7 @@ class Cmactionservice():
     def __init__(self, db):
         self.db = db
         self.repository = Cmactionrepository(db)
+        self.validator = Cmactionvalidator(self.repository)
 
     @staticmethod
     def _public(db_maction):
@@ -28,6 +30,8 @@ class Cmactionservice():
         return self._public(db_maction)
 
     def Screate_maction(self, mactiondata: Dict[str, Any]) -> Dict[str, Any]:
+
+        self.validator.validate_create_action(mactiondata)
 
         db_maction_data = {
             "user": mactiondata["пользователь"],

@@ -1,7 +1,7 @@
 from typing import Dict, Any, Optional, List
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
-from ..models import ЖурналДействийM
+from ..models import ЖурналДействийM, ПользователиM
 
 class Cmactionrepository():
 
@@ -18,6 +18,13 @@ class Cmactionrepository():
     def get_maction_by_id(self, действие_id: int) -> Optional[ЖурналДействийM]:
         try:
             return self.db.query(ЖурналДействийM).filter(ЖурналДействийM.действие_id == действие_id).first()
+        except HTTPException:
+            self.db.rollback()
+            raise
+
+    def get_maction_by_user_id(self, пользователь: int):
+        try:
+            return self.db.query(ПользователиM).filter(ПользователиM.пользователь_id == пользователь).first()
         except HTTPException:
             self.db.rollback()
             raise
