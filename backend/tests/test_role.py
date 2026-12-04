@@ -1,6 +1,6 @@
-from .data import role_data_admin, role_data_user, role_data
-from .data_def import _register_and_login
-from .data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
+from data import role_data_admin, role_data_user, role_data
+from data_def import _register_and_login
+from data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
 
 def test_get_role_by_id(client):
     user, headers = _register_and_login(client, user_data, user_login_number)

@@ -1,5 +1,5 @@
-from .data import payment_data, payment_method_data, payment_status_data, payment_order_data, order_data
-from .data_def import _register_and_login
+from data import payment_data, payment_method_data, payment_status_data, payment_order_data, order_data
+from data_def import _register_and_login
 from data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
 
 def _prepare_payment_deps(client, headers):

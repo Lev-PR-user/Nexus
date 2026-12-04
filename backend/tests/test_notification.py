@@ -1,5 +1,5 @@
-from .data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
-from .data_def import _register_and_login
+from data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
+from data_def import _register_and_login
 
 
 def test_create_notification_channel(client):

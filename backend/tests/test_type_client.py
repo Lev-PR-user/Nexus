@@ -1,6 +1,6 @@
-from .data import type_client_data
-from .data_def import _register_and_login
-from .data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
+from data import type_client_data
+from data_def import _register_and_login
+from data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
 
 def test_get_type_client_by_id(client):
     user, headers = _register_and_login(client, user_data, user_login_number)
