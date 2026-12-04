@@ -50,4 +50,8 @@ jobs:
         DB_PASSWORD: test_password
         DB_NAME: test_db
       run: |
-        pytest backend/tests/ -v
+        pwd
+        ls -la
+        ls -la tests/
+        pytest tests/ -v -s --tb=long 2>&1 || true
+        pytest backend/tests/ -v --tb=long
