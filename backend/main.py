@@ -20,6 +20,7 @@ from app.controller import ASPRouter, MSPRouter, AMPYRouter, MMPRouter, APAYRout
 
 from app.controller import ASNRouter, ANRoute, ACNRoute, ACANRoute
 
+from app.controller import ARoute, AMRoute
 load_dotenv()
 
 app = FastAPI()
@@ -57,6 +58,8 @@ app.include_router(ASNRouter)
 app.include_router(ANRoute)
 app.include_router(ACNRoute)
 app.include_router(ACANRoute)
+app.include_router(ARoute)
+app.include_router(AMRoute)
 
 """"Менеджер маршруты"""
 app.include_router(MAORoute)

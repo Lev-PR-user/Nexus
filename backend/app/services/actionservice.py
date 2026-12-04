@@ -30,7 +30,10 @@ class Cactionservice():
 
         db_action = self.repository.create_action(db_action_data)
 
-        return self.public(db_action)
+        return { 
+            "message": "Действие успешно создано",
+            "action": self.public(db_action)
+        }
 
     def Sdelete_action(self, действие_id: int):
 

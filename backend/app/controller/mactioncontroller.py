@@ -5,13 +5,13 @@ from ..db import get_db
 from ..services import Cmactionservice, require_roles
 
 
-ALRoute = APIRouter(
+AMRoute = APIRouter(
     prefix="/maction", 
     tags=["/maction"],
     dependencies=[Depends(require_roles(["админ"]))]
     )
 
-@ALRoute.get("/get_all")
+@AMRoute.get("/get_all")
 def get_all_maction(db: Session = Depends(get_db)):
     try:
         service = Cmactionservice(db)
@@ -21,7 +21,7 @@ def get_all_maction(db: Session = Depends(get_db)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Ошибка при получении действий {str(e)}")
 
-@ALRoute.get("/get_by_id")
+@AMRoute.get("/get_by_id")
 def get_all_maction_by_id(действие_id: int, db: Session = Depends(get_db)):
     try: 
         service = Cmactionservice(db)
@@ -31,7 +31,7 @@ def get_all_maction_by_id(действие_id: int, db: Session = Depends(get_db
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Ошибка при получении действий {str(e)}")
 
-@ALRoute.post("/create")
+@AMRoute.post("/create")
 def create_maction(mactiondata: Dict[str, Any], db: Session = Depends(get_db)):
     try: 
         service = Cmactionservice(db)
@@ -41,7 +41,7 @@ def create_maction(mactiondata: Dict[str, Any], db: Session = Depends(get_db)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Ошибка при получении действий {str(e)}")
 
-@ALRoute.delete("/delete")
+@AMRoute.delete("/delete")
 def delete_maction(действие_id: int, db: Session = Depends(get_db)):
     try: 
         service = Cmactionservice(db)

@@ -31,13 +31,13 @@ class Cmactionservice():
 
     def Screate_maction(self, mactiondata: Dict[str, Any]) -> Dict[str, Any]:
 
-        self.validator.validate_create_action(mactiondata)
+        date = self.validator.validate_create_action(mactiondata)
 
         db_maction_data = {
             "user": mactiondata["пользователь"],
             "action": mactiondata["действие"],
             "what_changed": mactiondata["что_изменилось"],
-            "date_changed": mactiondata["дата_изменения"]
+            "date_changed": date
             }
 
         db_maction = self.repository.create_maction(db_maction_data)

@@ -1,4 +1,5 @@
 from typing import Dict, Any
+from datetime import datetime
 from fastapi import HTTPException
 from ..repositories import Cmactionrepository
 
@@ -23,7 +24,17 @@ class Cmactionvalidator:
 
         action = mactiondata["действие"]
 
-        existing_action = self.repository.get_maction_by_id(action)
+        existing_action = self.repository.get_action_by_id(action)
 
         if existing_action is None:
             raise HTTPException(status_code=400, detail=f"Такого '{existing_action}' действия нет")
+
+        date = mactiondata["дата_изменения"]
+
+        if isinstance(date, str):
+            try:
+                date = datetime.strptime(date, "%Y-%m-%d").date()
+            except ValueError:
+                raise HTTPException(status_code=400, detail="неверный формат даты")
+
+        return date

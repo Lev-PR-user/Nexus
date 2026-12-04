@@ -24,4 +24,4 @@ from .categorynotificationcontroller import ACANRoute
 from .channelcontroller import ACNRoute
 
 from .actioncontroller import ARoute
-from .mactioncontroller import ALRoute
+from .mactioncontroller import AMRoute
