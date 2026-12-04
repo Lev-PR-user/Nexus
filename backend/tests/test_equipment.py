@@ -1,6 +1,6 @@
-from data import equipment_data
-from data_def import _register_and_login
-from data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
+from .data import equipment_data
+from .data_def import _register_and_login
+from .data import user_data, user_login_number, user_data_m, user_data_o, user_data_c
 
 
 def test_get_equipment_by_id(client):

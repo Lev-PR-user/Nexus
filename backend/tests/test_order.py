@@ -1,6 +1,6 @@
-from data import order_data
-from data_def import _register_and_login
-from data import user_data, user_login_number, user_data_m, user_data_o, user_data_c, payment_order_data
+from .data import order_data
+from .data_def import _register_and_login
+from .data import user_data, user_login_number, user_data_m, user_data_o, user_data_c, payment_order_data
 
 def test_create_order(client):
     user, headers = _register_and_login(client, user_data_m, user_data_m)

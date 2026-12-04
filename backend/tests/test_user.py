@@ -1,4 +1,4 @@
-from data import user_data, user_login_email, user_login_number, user_data_answer
+from .data import user_data, user_login_email, user_login_number, user_data_answer
 
 def _create_role(client, name="user", description="Обычный пользователь"):
     res = client.post("/roles/createrole", json={"название_роли": name, "описание": description})
